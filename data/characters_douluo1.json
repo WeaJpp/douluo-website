@@ -1,0 +1,233 @@
+{
+  "title": "斗罗大陆人物图鉴",
+  "description": "斗罗大陆系列核心人物详细资料",
+  "version": "1.0",
+  "last_updated": "2026-05-30",
+  
+  "main_characters": [
+    {
+      "name": "唐三",
+      "english_name": "Tang San",
+      "title": "千手斗罗",
+      "gender": "男",
+      "age": "初登场12岁",
+      "identity": "唐门外门弟子→史莱克七怪→海神→修罗神",
+      "wuhun": ["蓝银草", "昊天锤"],
+      "wuhun_type": "双生武魂",
+      "soul_rings": {
+        "blue_silver_grass": ["曼陀罗蛇(400年)", "鬼藤(700年)", "人面魔蛛(2000年)", "地穴魔蛛(5000年)", "蓝银王(万年)", "邪魔虎鲸王(十万年)"],
+        "clear_sky_hammer": ["泰坦巨猿(万年)", "天青牛蟒(十万年)", "深海魔鲸王(百万年)"]
+      },
+      "skills": ["玄天功", "紫极魔瞳", "鬼影迷踪", "控鹤擒龙", "暗器百解", "蓝银领域", "杀神领域", "海神之光"],
+      "identity_detail": "唐门外门弟子，因偷学内门绝学跳崖明志，转世重生于斗罗大陆",
+      "relationships": {
+        "father": "唐昊",
+        "mother": "阿银",
+        "wife": "小舞",
+        "daughter": "唐舞桐",
+        "son": "唐舞麟"
+      },
+      "first_appearance": "第1章",
+      "description": "前世唐门外门弟子，今世唐三，双生武魂拥有者，最终成就海神与修罗神双神位"
+    },
+    {
+      "name": "小舞",
+      "english_name": "Xiao Wu",
+      "title": "柔骨斗罗",
+      "gender": "女",
+      "age": "初登场12岁",
+      "identity": "十万年魂兽化形→史莱克七怪→二级神祇",
+      "wuhun": ["柔骨兔"],
+      "wuhun_type": "兽武魂",
+      "soul_rings": ["未知"],
+      "skills": ["八段摔", "腰弓", "魅惑", "虚无", "暴杀八段摔"],
+      "identity_detail": "十万年柔骨兔化形为人，与唐三青梅竹马",
+      "relationships": {
+        "husband": "唐三",
+        "daughter": "唐舞桐",
+        "son": "唐舞麟"
+      },
+      "first_appearance": "第1章",
+      "description": "十万年魂兽化形，唐三的挚爱，最终随唐三升入神界"
+    },
+    {
+      "name": "戴沐白",
+      "english_name": "Dai Mubai",
+      "title": "邪眸白虎",
+      "gender": "男",
+      "identity": "星罗帝国皇子→史莱克七怪",
+      "wuhun": ["白虎"],
+      "wuhun_type": "兽武魂",
+      "skills": ["白虎护身障", "白虎烈光波", "白虎金刚变", "白虎流星雨"],
+      "relationships": {
+        "wife": "朱竹清"
+      },
+      "description": "星罗帝国皇子，拥有邪眸双瞳，史莱克七怪老大"
+    },
+    {
+      "name": "奥斯卡",
+      "english_name": "Oscar",
+      "title": "食神",
+      "gender": "男",
+      "identity": "史莱克七怪→食神",
+      "wuhun": ["香肠"],
+      "wuhun_type": "器武魂",
+      "skills": ["大香肠", "小腊肠", "恢复大香肠", "飞行蘑菇肠"],
+      "relationships": {
+        "wife": "宁荣荣"
+      },
+      "description": "先天满魂力，大陆第一位食物系封号斗罗"
+    },
+    {
+      "name": "马红俊",
+      "english_name": "Ma Hongjun",
+      "title": "邪火凤凰",
+      "gender": "男",
+      "identity": "史莱克七怪",
+      "wuhun": ["邪火凤凰"],
+      "wuhun_type": "兽武魂",
+      "skills": ["凤凰火线", "浴火凤凰", "凤翼天翔"],
+      "description": "拥有邪火凤凰武魂，后净化为火凤凰"
+    },
+    {
+      "name": "宁荣荣",
+      "english_name": "Ning Rongrong",
+      "title": "九彩斗罗",
+      "gender": "女",
+      "identity": "七宝琉璃宗大小姐→史莱克七怪",
+      "wuhun": ["九宝琉璃塔"],
+      "wuhun_type": "器武魂",
+      "skills": ["九宝神光", "九宝护体"],
+      "relationships": {
+        "husband": "奥斯卡"
+      },
+      "description": "七宝琉璃宗大小姐，辅助系魂师，后进化为九宝琉璃塔"
+    },
+    {
+      "name": "朱竹清",
+      "english_name": "Zhu Zhuqing",
+      "title": "幽冥斗罗",
+      "gender": "女",
+      "identity": "史莱克七怪",
+      "wuhun": ["幽冥灵猫"],
+      "wuhun_type": "兽武魂",
+      "skills": ["幽冥斩", "幽冥百爪", "幽冥附体"],
+      "relationships": {
+        "husband": "戴沐白"
+      },
+      "description": "星罗帝国贵族之女，戴沐白的未婚妻，速度型魂师"
+    }
+  ],
+
+  "supporting_characters": [
+    {
+      "name": "唐昊",
+      "identity": "唐三之父，昊天斗罗",
+      "wuhun": ["昊天锤"],
+      "title": "昊天斗罗",
+      "description": "昊天宗宗主，唐三的父亲，曾击败武魂殿"
+    },
+    {
+      "name": "阿银",
+      "identity": "唐三之母，十万年蓝银皇",
+      "wuhun": ["蓝银皇"],
+      "description": "十万年蓝银皇化形，唐三的母亲"
+    },
+    {
+      "name": "大师(玉小刚)",
+      "identity": "唐三的老师",
+      "description": "武魂理论大师，唐三的恩师"
+    },
+    {
+      "name": "比比东",
+      "identity": "武魂殿教皇",
+      "wuhun": ["死亡蛛皇", "噬魂蛛皇"],
+      "description": "武魂殿教皇，双生武魂，最终BOSS之一"
+    },
+    {
+      "name": "千仞雪",
+      "identity": "武魂殿圣女",
+      "wuhun": ["六翼天使"],
+      "description": "武魂殿圣女，拥有天使武魂"
+    }
+  ],
+
+  "wuhun_list": [
+    {
+      "name": "蓝银草",
+      "type": "植物系",
+      "owner": "唐三",
+      "evolution": "蓝银皇",
+      "description": "唐三的主武魂，后进化为蓝银皇"
+    },
+    {
+      "name": "昊天锤",
+      "type": "器武魂",
+      "owner": ["唐三", "唐昊"],
+      "description": "天下第一器武魂，昊天宗传承武魂"
+    },
+    {
+      "name": "柔骨兔",
+      "type": "兽武魂",
+      "owner": "小舞",
+      "description": "十万年魂兽化形武魂"
+    },
+    {
+      "name": "白虎",
+      "type": "兽武魂",
+      "owner": "戴沐白",
+      "description": "星罗帝国皇室传承武魂"
+    },
+    {
+      "name": "香肠",
+      "type": "器武魂",
+      "owner": "奥斯卡",
+      "description": "食物系武魂，大陆第一位食物系封号斗罗"
+    },
+    {
+      "name": "九宝琉璃塔",
+      "type": "器武魂",
+      "owner": "宁荣荣",
+      "description": "七宝琉璃宗传承武魂，后进化为九宝琉璃塔"
+    },
+    {
+      "name": "幽冥灵猫",
+      "type": "兽武魂",
+      "owner": "朱竹清",
+      "description": "速度型兽武魂"
+    },
+    {
+      "name": "邪火凤凰",
+      "type": "兽武魂",
+      "owner": "马红俊",
+      "description": "凤凰系武魂，后净化为火凤凰"
+    }
+  ],
+
+  "soul_rings_system": {
+    "description": "魂环是魂师通过猎杀魂兽获得的力量，分为不同年限和品质",
+    "types": [
+      {"color": "白色", "years": "10年以下", "level": "最低"},
+      {"color": "黄色", "years": "100年以下", "level": "初级"},
+      {"color": "紫色", "years": "1000年以下", "level": "中级"},
+      {"color": "黑色", "years": "10000年以下", "level": "高级"},
+      {"color": "红色", "years": "100000年", "level": "顶级"},
+      {"color": "金色", "years": "百万年", "level": "神级"}
+    ]
+  },
+
+  "soul_master_levels": [
+    {"level": 1, "title": "魂士", "rings": 0},
+    {"level": 2, "title": "魂师", "rings": 1},
+    {"level": 3, "title": "大魂师", "rings": 2},
+    {"level": 4, "title": "魂尊", "rings": 3},
+    {"level": 5, "title": "魂宗", "rings": 4},
+    {"level": 6, "title": "魂王", "rings": 5},
+    {"level": 7, "title": "魂帝", "rings": 6},
+    {"level": 8, "title": "魂圣", "rings": 7},
+    {"level": 9, "title": "魂斗罗", "rings": 8},
+    {"level": 10, "title": "封号斗罗", "rings": 9},
+    {"level": 11, "title": "半神", "rings": "9+"},
+    {"level": 12, "title": "神", "rings": "神级"}
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "title": "斗罗大陆世界观设定",
+  "description": "斗罗大陆系列的世界观、势力、场景等资料",
+  "version": "1.0",
+  "last_updated": "2026-05-30",
+  
+  "world_setting": {
+    "name": "斗罗大陆",
+    "description": "一个以武魂为尊的世界，每个人在六岁时都会进行武魂觉醒，拥有魂力的人可以成为魂师",
+    "core_concept": "武魂觉醒、魂师修炼、魂环获取"
+  },
+
+  "major_forces": [
+    {
+      "name": "武魂殿",
+      "type": "宗教组织",
+      "description": "大陆最强大的组织，掌管武魂觉醒和魂师认证",
+      "leaders": ["千道流", "比比东", "千仞雪"],
+      "location": "武魂城",
+      "importance": "主线剧情核心势力"
+    },
+    {
+      "name": "昊天宗",
+      "type": "宗门",
+      "description": "天下第一宗门，以昊天锤闻名",
+      "leaders": ["唐晨", "唐昊"],
+      "location": "昊天宗山门",
+      "wuhun": "昊天锤",
+      "importance": "唐三母族"
+    },
+    {
+      "name": "七宝琉璃宗",
+      "type": "宗门",
+      "description": "辅助系魂师宗门，以七宝琉璃塔闻名",
+      "leaders": ["宁风致", "宁荣荣"],
+      "location": "七宝琉璃宗",
+      "wuhun": "七宝琉璃塔",
+      "importance": "史莱克七怪宁荣荣出身"
+    },
+    {
+      "name": "蓝电霸王龙家族",
+      "type": "家族",
+      "description": "以蓝电霸王龙武魂闻名的家族",
+      "leaders": ["玉元震", "玉小刚"],
+      "wuhun": "蓝电霸王龙",
+      "importance": "大师出身"
+    },
+    {
+      "name": "史莱克学院",
+      "type": "学院",
+      "description": "只收怪物，不收普通人的学院",
+      "leaders": ["弗兰德", "赵无极"],
+      "location": "史莱克城",
+      "importance": "史莱克七怪成长之地"
+    },
+    {
+      "name": "天斗帝国",
+      "type": "帝国",
+      "description": "大陆两大帝国之一",
+      "location": "天斗城",
+      "importance": "主要剧情发生地"
+    },
+    {
+      "name": "星罗帝国",
+      "type": "帝国",
+      "description": "大陆两大帝国之一",
+      "location": "星罗城",
+      "importance": "戴沐白、朱竹清出身"
+    }
+  ],
+
+  "important_locations": [
+    {
+      "name": "圣魂村",
+      "description": "唐三出生的小村庄",
+      "significance": "故事起点"
+    },
+    {
+      "name": "诺丁城",
+      "description": "唐三最初学习的城市",
+      "significance": "诺丁学院所在地"
+    },
+    {
+      "name": "史莱克城",
+      "description": "史莱克学院所在地",
+      "significance": "史莱克七怪成长之地"
+    },
+    {
+      "name": "武魂城",
+      "description": "武魂殿总部所在地",
+      "significance": "最终决战之地"
+    },
+    {
+      "name": "海神岛",
+      "description": "海神传承之地",
+      "significance": "唐三获得海神传承"
+    },
+    {
+      "name": "杀戮之都",
+      "description": "杀戮之王统治的地下城市",
+      "significance": "唐三获得杀神领域"
+    },
+    {
+      "name": "星斗大森林",
+      "description": "魂兽栖息地",
+      "significance": "获取魂环之地"
+    },
+    {
+      "name": "落日森林",
+      "description": "魂兽栖息地",
+      "significance": "冰火两仪眼所在地"
+    }
+  ],
+
+  "skills_system": {
+    "description": "魂师通过魂环获得技能，每个魂环对应一个魂技",
+    "skill_types": [
+      {
+        "type": "魂技",
+        "description": "通过魂环获得的技能",
+        "来源": "魂环"
+      },
+      {
+        "type": "领域",
+        "description": "高阶魂师特有的能力领域",
+        "来源": "武魂觉醒或特殊传承"
+      },
+      {
+        "type": "自创技能",
+        "description": "魂师自创的战斗技巧",
+        "来源": "修炼领悟"
+      },
+      {
+        "type": "神器技能",
+        "description": "神器附带的技能",
+        "来源": "神器"
+      }
+    ]
+  },
+
+  "tang_san_skills": [
+    {
+      "name": "玄天功",
+      "type": "内功",
+      "description": "唐门内功心法，唐三前世所学",
+      "origin": "唐门"
+    },
+    {
+      "name": "紫极魔瞳",
+      "type": "眼功",
+      "description": "唐门眼功，可看穿一切虚妄",
+      "origin": "唐门"
+    },
+    {
+      "name": "鬼影迷踪",
+      "type": "身法",
+      "description": "唐门身法，速度极快",
+      "origin": "唐门"
+    },
+    {
+      "name": "控鹤擒龙",
+      "type": "擒拿",
+      "description": "唐门擒拿术",
+      "origin": "唐门"
+    },
+    {
+      "name": "暗器百解",
+      "type": "暗器",
+      "description": "唐门暗器技巧大全",
+      "origin": "唐门"
+    },
+    {
+      "name": "蓝银领域",
+      "type": "领域",
+      "description": "蓝银草武魂觉醒的领域",
+      "origin": "武魂觉醒"
+    },
+    {
+      "name": "杀神领域",
+      "type": "领域",
+      "description": "在杀戮之都获得的领域",
+      "origin": "杀戮之都"
+    },
+    {
+      "name": "海神之光",
+      "type": "神器技能",
+      "description": "海神传承技能",
+      "origin": "海神传承"
+    },
+    {
+      "name": "蓝银霸王枪",
+      "type": "魂技",
+      "description": "蓝银草第五魂技",
+      "origin": "魂环"
+    },
+    {
+      "name": "大须弥锤",
+      "type": "魂技",
+      "description": "昊天锤绝学",
+      "origin": "昊天宗"
+    }
+  ],
+
+  "soul_beasts": [
+    {
+      "name": "曼陀罗蛇",
+      "years": 400,
+      "type": "蛇类",
+      "description": "唐三第一个魂环",
+      "ring_color": "黄色"
+    },
+    {
+      "name": "鬼藤",
+      "years": 700,
+      "type": "植物系",
+      "description": "唐三第二个魂环",
+      "ring_color": "紫色"
+    },
+    {
+      "name": "人面魔蛛",
+      "years": 2000,
+      "type": "蜘蛛类",
+      "description": "唐三第三个魂环",
+      "ring_color": "紫色"
+    },
+    {
+      "name": "地穴魔蛛",
+      "years": 5000,
+      "type": "蜘蛛类",
+      "description": "唐三第四个魂环",
+      "ring_color": "黑色"
+    },
+    {
+      "name": "蓝银王",
+      "years": 10000,
+      "type": "植物系",
+      "description": "唐三第五个魂环",
+      "ring_color": "黑色"
+    },
+    {
+      "name": "泰坦巨猿",
+      "years": 10000,
+      "type": "猿类",
+      "description": "二明，小舞的伙伴",
+      "ring_color": "黑色"
+    },
+    {
+      "name": "天青牛蟒",
+      "years": 100000,
+      "type": "蟒类",
+      "description": "大明，小舞的伙伴",
+      "ring_color": "红色"
+    },
+    {
+      "name": "邪魔虎鲸王",
+      "years": 100000,
+      "type": "鲸类",
+      "description": "蓝银草第六魂环",
+      "ring_color": "红色"
+    },
+    {
+      "name": "深海魔鲸王",
+      "years": 1000000,
+      "type": "鲸类",
+      "description": "昊天锤魂环",
+      "ring_color": "金色"
+    }
+  ]
+}

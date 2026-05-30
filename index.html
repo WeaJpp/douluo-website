@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗罗大陆 - 魂师资料库</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-gold: #d4a853;
+            --primary-blue: #4a90d9;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121a;
+            --text-primary: #e8e8e8;
+            --text-secondary: #8a8a9a;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --soul-ring-white: #ffffff;
+            --soul-ring-yellow: #fbbf24;
+            --soul-ring-purple: #a855f7;
+            --soul-ring-black: #1f2937;
+            --soul-ring-red: #ef4444;
+            --soul-ring-gold: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景粒子效果 */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.8; }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(10,10,15,0.98) 0%, rgba(10,10,15,0.9) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212,168,83,0.3);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, #b8860b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px rgba(212,168,83,0.5);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary-gold), #f0d090);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212,168,83,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 70px;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(74,144,217,0.15) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,168,83,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, #f0d090 50%, var(--primary-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+            text-shadow: 0 0 50px rgba(212,168,83,0.5);
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, #b8860b 100%);
+            color: #000;
+            box-shadow: 0 4px 20px rgba(212,168,83,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212,168,83,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-gold);
+            border: 2px solid var(--primary-gold);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212,168,83,0.1);
+            transform: translateY(-3px);
+        }
+
+        /* 魂环装饰 */
+        .soul-ring-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 3px solid;
+            animation: rotate 20s linear infinite;
+            opacity: 0.2;
+        }
+
+        .ring-1 {
+            top: 10%;
+            left: 10%;
+            border-color: var(--soul-ring-yellow);
+            animation-duration: 25s;
+        }
+
+        .ring-2 {
+            top: 20%;
+            right: 15%;
+            border-color: var(--soul-ring-purple);
+            animation-duration: 30s;
+            animation-direction: reverse;
+        }
+
+        .ring-3 {
+            bottom: 15%;
+            left: 20%;
+            border-color: var(--soul-ring-red);
+            animation-duration: 35s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 内容区块 */
+        .section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-gold);
+            font-size: 20px;
+        }
+
+        .section-title::before {
+            left: -40px;
+        }
+
+        .section-title::after {
+            right: -40px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+        }
+
+        /* 特色卡片 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #1a1a2e 100%);
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212,168,83,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212,168,83,0.2) 0%, rgba(212,168,83,0.1) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212,168,83,0.3);
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* 人物展示区 */
+        .characters-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .character-card {
+            background: linear-gradient(145deg, var(--card-bg) 0%, #16162a 100%);
+            border: 1px solid rgba(74,144,217,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .character-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(74,144,217,0.2);
+            border-color: rgba(74,144,217,0.5);
+        }
+
+        .character-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .character-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 3px solid rgba(74,144,217,0.5);
+            box-shadow: 0 0 30px rgba(74,144,217,0.3);
+        }
+
+        .character-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .character-title {
+            font-size: 14px;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        .character-wuhun {
+            display: inline-block;
+            background: rgba(139,92,246,0.2);
+            color: var(--accent-purple);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .character-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 魂环展示 */
+        .soul-ring-display {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .soul-ring {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .ring-white { border-color: #fff; background: rgba(255,255,255,0.1); }
+        .ring-yellow { border-color: #fbbf24; background: rgba(251,191,36,0.2); }
+        .ring-purple { border-color: #a855f7; background: rgba(168,85,247,0.2); }
+        .ring-black { border-color: #374151; background: rgba(55,65,81,0.5); }
+        .ring-red { border-color: #ef4444; background: rgba(239,68,68,0.2); }
+        .ring-gold { border-color: #f59e0b; background: rgba(245,158,11,0.2); }
+
+        /* 武魂展示 */
+        .wuhun-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .wuhun-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #1a1a2e 100%);
+            border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .wuhun-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(139,92,246,0.2);
+        }
+
+        .wuhun-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(139,92,246,0.1) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .wuhun-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .wuhun-type {
+            font-size: 12px;
+            color: var(--accent-purple);
+            background: rgba(139,92,246,0.1);
+            padding: 3px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .wuhun-owner {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* 场景展示 */
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .location-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #16162a 100%);
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .location-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212,168,83,0.15);
+        }
+
+        .location-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .location-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, var(--card-bg));
+        }
+
+        .location-info {
+            padding: 25px;
+        }
+
+        .location-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .location-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .location-significance {
+            display: inline-block;
+            background: rgba(212,168,83,0.2);
+            color: var(--primary-gold);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* 作品时间线 */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, var(--primary-gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 45%;
+            padding: 30px;
+            background: var(--card-bg);
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 5%;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(212,168,83,0.2);
+        }
+
+        .timeline-year {
+            position: absolute;
+            top: 30px;
+            font-size: 48px;
+            font-weight: bold;
+            color: rgba(212,168,83,0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -80px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -80px;
+        }
+
+        .timeline-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* 底部 */
+        .footer {
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--dark-bg) 100%);
+            border-top: 1px solid rgba(212,168,83,0.2);
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-copyright {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .section-title::before,
+            .section-title::after {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                margin-left: 50px !important;
+            }
+
+            .timeline-year {
+                position: static;
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 加载动画 */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-rings {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .loading-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid;
+            animation: loadingPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.5; }
+        }
+
+        .loading-text {
+            color: var(--primary-gold);
+            font-size: 24px;
+            letter-spacing: 5px;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 25px;
+            padding-right: 60px;
+            background: var(--card-bg);
+            border: 2px solid rgba(212,168,83,0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(212,168,83,0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--primary-gold) 0%, #b8860b 100%);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        .tag-gold {
+            background: rgba(212,168,83,0.2);
+            color: var(--primary-gold);
+        }
+
+        .tag-blue {
+            background: rgba(74,144,217,0.2);
+            color: var(--primary-blue);
+        }
+
+        .tag-purple {
+            background: rgba(139,92,246,0.2);
+            color: var(--accent-purple);
+        }
+
+        /* 统计数字 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* 技能树 */
+        .skill-tree {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .skill-node {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #1a1a2e 100%);
+            border: 1px solid rgba(74,144,217,0.3);
+            border-radius: 12px;
+            padding: 15px 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-node:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-blue);
+            box-shadow: 0 5px 20px rgba(74,144,217,0.3);
+        }
+
+        .skill-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .skill-type {
+            font-size: 12px;
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading" id="loading">
+        <div class="loading-content">
+            <div class="loading-rings">
+                <div class="loading-ring ring-yellow"></div>
+                <div class="loading-ring ring-purple"></div>
+                <div class="loading-ring ring-black"></div>
+                <div class="loading-ring ring-red"></div>
+            </div>
+            <div class="loading-text">武魂觉醒中...</div>
+        </div>
+    </div>
+
+    <!-- 背景粒子 -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">⚔️</div>
+                <span class="logo-text">斗罗大陆</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#characters">人物</a></li>
+                <li><a href="#wuhun">武魂</a></li>
+                <li><a href="#world">世界观</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#timeline">作品</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- Hero 区域 -->
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="soul-ring-decoration ring-1"></div>
+            <div class="soul-ring-decoration ring-2"></div>
+            <div class="soul-ring-decoration ring-3"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">斗罗大陆</h1>
+                <p class="hero-subtitle">唐家三少 · 玄幻经典</p>
+                <p class="hero-desc">
+                    武魂觉醒，魂师之路。在这片神奇的大陆上，每个人在六岁时都会进行武魂觉醒，
+                    拥有魂力的人可以成为受人尊敬的魂师。跟随唐三的脚步，一起踏上这波澜壮阔的冒险之旅！
+                </p>
+                <div class="btn-group">
+                    <a href="#characters" class="btn btn-primary">🗡️ 开始探索</a>
+                    <a href="#world" class="btn btn-secondary">📖 了解世界观</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 统计数据 -->
+        <section class="section">
+            <div class="stats-grid fade-in">
+                <div class="stat-item">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">史莱克七怪</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">魂师等级</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">强大武魂</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">系列作品</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特色介绍 -->
+        <section class="section" id="features">
+            <div class="section-header">
+                <h2 class="section-title">核心设定</h2>
+                <p class="section-subtitle">斗罗大陆的世界基石</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔮</div>
+                    <h3 class="feature-title">武魂觉醒</h3>
+                    <p class="feature-desc">
+                        每个人在六岁时都会进行武魂觉醒，武魂可以是动物、植物、器物等，
+                        觉醒后可能拥有魂力，成为受人尊敬的魂师。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💍</div>
+                    <h3 class="feature-title">魂环系统</h3>
+                    <p class="feature-desc">
+                        魂师通过猎杀魂兽获得魂环，魂环颜色代表年限：
+                        白（十年）、黄（百年）、紫（千年）、黑（万年）、红（十万年）
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚔️</div>
+                    <h3 class="feature-title">魂师等级</h3>
+                    <p class="feature-desc">
+                        从魂士到封号斗罗，共十个等级，每提升一级需要获得相应的魂环，
+                        最终可成就神位。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏛️</div>
+                    <h3 class="feature-title">势力纷争</h3>
+                    <p class="feature-desc">
+                        武魂殿、昊天宗、七宝琉璃宗等势力各据一方，
+                        天斗帝国与星罗帝国争霸，暗流涌动。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 人物展示 -->
+        <section class="section" id="characters">
+            <div class="section-header">
+                <h2 class="section-title">史莱克七怪</h2>
+                <p class="section-subtitle">传奇的七人组合</p>
+            </div>
+            <div class="characters-showcase">
+                <div class="character-card fade-in">
+                    <div class="character-avatar">⚔️</div>
+                    <h3 class="character-name">唐三</h3>
+                    <div class="character-title">千手斗罗</div>
+                    <div class="character-wuhun">蓝银草 + 昊天锤</div>
+                    <div class="soul-ring-display">
+                        <div class="soul-ring ring-yellow"></div>
+                        <div class="soul-ring ring-purple"></div>
+                        <div class="soul-ring ring-purple"></div>
+                        <div class="soul-ring ring-black"></div>
+                        <div class="soul-ring ring-black"></div>
+                        <div class="soul-ring ring-red"></div>
+                    </div>
+                    <p class="character-desc">双生武魂拥有者，唐门外门弟子转世，最终成就海神与修罗神双神位</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">🐰</div>
+                    <h3 class="character-name">小舞</h3>
+                    <div class="character-title">柔骨斗罗</div>
+                    <div class="character-wuhun">柔骨兔</div>
+                    <div class="soul-ring-display">
+                        <div class="soul-ring ring-red"></div>
+                    </div>
+                    <p class="character-desc">十万年魂兽化形，唐三的挚爱，最终随唐三升入神界</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">🐯</div>
+                    <h3 class="character-name">戴沐白</h3>
+                    <div class="character-title">邪眸白虎</div>
+                    <div class="character-wuhun">白虎</div>
+                    <p class="character-desc">星罗帝国皇子，拥有邪眸双瞳，史莱克七怪老大</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">🌭</div>
+                    <h3 class="character-name">奥斯卡</h3>
+                    <div class="character-title">食神</div>
+                    <div class="character-wuhun">香肠</div>
+                    <p class="character-desc">先天满魂力，大陆第一位食物系封号斗罗</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">🔥</div>
+                    <h3 class="character-name">马红俊</h3>
+                    <div class="character-title">邪火凤凰</div>
+                    <div class="character-wuhun">邪火凤凰</div>
+                    <p class="character-desc">拥有邪火凤凰武魂，后净化为火凤凰</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">💎</div>
+                    <h3 class="character-name">宁荣荣</h3>
+                    <div class="character-title">九彩斗罗</div>
+                    <div class="character-wuhun">九宝琉璃塔</div>
+                    <p class="character-desc">七宝琉璃宗大小姐，辅助系魂师，后进化为九宝琉璃塔</p>
+                </div>
+                <div class="character-card fade-in">
+                    <div class="character-avatar">🐱</div>
+                    <h3 class="character-name">朱竹清</h3>
+                    <div class="character-title">幽冥斗罗</div>
+                    <div class="character-wuhun">幽冥灵猫</div>
+                    <p class="character-desc">星罗帝国贵族之女，戴沐白的未婚妻，速度型魂师</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 武魂展示 -->
+        <section class="section" id="wuhun">
+            <div class="section-header">
+                <h2 class="section-title">武魂图鉴</h2>
+                <p class="section-subtitle">魂师的力量之源</p>
+            </div>
+            <div class="wuhun-grid">
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🌿</div>
+                    <h3 class="wuhun-name">蓝银草</h3>
+                    <div class="wuhun-type">植物系</div>
+                    <p class="wuhun-owner">持有者：唐三</p>
+                    <p class="wuhun-desc">唐三的主武魂，后进化为蓝银皇，控制系武魂</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🔨</div>
+                    <h3 class="wuhun-name">昊天锤</h3>
+                    <div class="wuhun-type">器武魂</div>
+                    <p class="wuhun-owner">持有者：唐三、唐昊</p>
+                    <p class="wuhun-desc">天下第一器武魂，昊天宗传承武魂，力量型</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🐰</div>
+                    <h3 class="wuhun-name">柔骨兔</h3>
+                    <div class="wuhun-type">兽武魂</div>
+                    <p class="wuhun-owner">持有者：小舞</p>
+                    <p class="wuhun-desc">十万年魂兽化形武魂，速度型</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🐯</div>
+                    <h3 class="wuhun-name">白虎</h3>
+                    <div class="wuhun-type">兽武魂</div>
+                    <p class="wuhun-owner">持有者：戴沐白</p>
+                    <p class="wuhun-desc">星罗帝国皇室传承武魂，力量型</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🌭</div>
+                    <h3 class="wuhun-name">香肠</h3>
+                    <div class="wuhun-type">器武魂</div>
+                    <p class="wuhun-owner">持有者：奥斯卡</p>
+                    <p class="wuhun-desc">食物系武魂，大陆第一位食物系封号斗罗</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">💎</div>
+                    <h3 class="wuhun-name">九宝琉璃塔</h3>
+                    <div class="wuhun-type">器武魂</div>
+                    <p class="wuhun-owner">持有者：宁荣荣</p>
+                    <p class="wuhun-desc">七宝琉璃宗传承武魂，后进化为九宝琉璃塔</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🐱</div>
+                    <h3 class="wuhun-name">幽冥灵猫</h3>
+                    <div class="wuhun-type">兽武魂</div>
+                    <p class="wuhun-owner">持有者：朱竹清</p>
+                    <p class="wuhun-desc">速度型兽武魂，敏捷型</p>
+                </div>
+                <div class="wuhun-card fade-in">
+                    <div class="wuhun-icon">🔥</div>
+                    <h3 class="wuhun-name">邪火凤凰</h3>
+                    <div class="wuhun-type">兽武魂</div>
+                    <p class="wuhun-owner">持有者：马红俊</p>
+                    <p class="wuhun-desc">凤凰系武魂，后净化为火凤凰</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 世界观 -->
+        <section class="section" id="world">
+            <div class="section-header">
+                <h2 class="section-title">斗罗大陆</h2>
+                <p class="section-subtitle">传奇发生之地</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-card fade-in">
+                    <div class="location-image">🏘️</div>
+                    <div class="location-info">
+                        <h3 class="location-name">圣魂村</h3>
+                        <p class="location-desc">唐三出生的小村庄，故事的起点。这个宁静的小村庄见证了一位传奇魂师的诞生。</p>
+                        <span class="location-significance">故事起点</span>
+                    </div>
+                </div>
+                <div class="location-card fade-in">
+                    <div class="location-image">🏫</div>
+                    <div class="location-info">
+                        <h3 class="location-name">史莱克学院</h3>
+                        <p class="location-desc">只收怪物，不收普通人的学院。史莱克七怪在这里成长，创造了无数传奇。</p>
+                        <span class="location-significance">七怪成长之地</span>
+                    </div>
+                </div>
+                <div class="location-card fade-in">
+                    <div class="location-image">🌲</div>
+                    <div class="location-info">
+                        <h3 class="location-name">星斗大森林</h3>
+                        <p class="location-desc">魂兽栖息地，无数魂师前来猎杀魂兽获取魂环。危机四伏，机遇并存。</p>
+                        <span class="location-significance">获取魂环之地</span>
+                    </div>
+                </div>
+                <div class="location-card fade-in">
+                    <div class="location-image">🏯</div>
+                    <div class="location-info">
+                        <h3 class="location-name">武魂城</h3>
+                        <p class="location-desc">武魂殿总部所在地，大陆最强大的组织中心。最终决战之地。</p>
+                        <span class="location-significance">最终决战之地</span>
+                    </div>
+                </div>
+                <div class="location-card fade-in">
+                    <div class="location-image">🌊</div>
+                    <div class="location-info">
+                        <h3 class="location-name">海神岛</h3>
+                        <p class="location-desc">海神传承之地，唐三在这里获得海神传承，实力大增。</p>
+                        <span class="location-significance">海神传承之地</span>
+                    </div>
+                </div>
+                <div class="location-card fade-in">
+                    <div class="location-image">⚔️</div>
+                    <div class="location-info">
+                        <h3 class="location-name">杀戮之都</h3>
+                        <p class="location-desc">杀戮之王统治的地下城市，唐三在这里获得杀神领域。</p>
+                        <span class="location-significance">杀神领域获得地</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能展示 -->
+        <section class="section" id="skills">
+            <div class="section-header">
+                <h2 class="section-title">唐三技能</h2>
+                <p class="section-subtitle">唐门绝学与魂技</p>
+            </div>
+            <div class="skill-tree">
+                <div class="skill-node fade-in">
+                    <div class="skill-name">玄天功</div>
+                    <div class="skill-type">内功心法</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">紫极魔瞳</div>
+                    <div class="skill-type">眼功</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">鬼影迷踪</div>
+                    <div class="skill-type">身法</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">控鹤擒龙</div>
+                    <div class="skill-type">擒拿术</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">暗器百解</div>
+                    <div class="skill-type">暗器技巧</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">蓝银领域</div>
+                    <div class="skill-type">领域技能</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">杀神领域</div>
+                    <div class="skill-type">领域技能</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">海神之光</div>
+                    <div class="skill-type">神器技能</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">蓝银霸王枪</div>
+                    <div class="skill-type">魂技</div>
+                </div>
+                <div class="skill-node fade-in">
+                    <div class="skill-name">大须弥锤</div>
+                    <div class="skill-type">昊天绝学</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品时间线 -->
+        <section class="section" id="timeline">
+            <div class="section-header">
+                <h2 class="section-title">斗罗系列</h2>
+                <p class="section-subtitle">三部曲传奇</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-year">2008</div>
+                    <h3 class="timeline-title">斗罗大陆</h3>
+                    <p class="timeline-desc">
+                        唐门外门弟子唐三，因偷学内门绝学跳崖明志，却转世重生于斗罗大陆。
+                        在这片武魂至上的世界，唐三凭借唐门绝学和双生武魂，
+                        与史莱克七怪一起，创造了属于他们的传奇。
+                    </p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-year">2016</div>
+                    <h3 class="timeline-title">龙王传说</h3>
+                    <p class="timeline-desc">
+                        唐三之子唐舞麟的故事。在斗罗大陆的新时代，
+                        传灵塔崛起，斗铠成为新的战斗方式。
+                        唐舞麟继承父亲的意志，踏上了属于自己的道路。
+                    </p>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-year">2018</div>
+                    <h3 class="timeline-title">终极斗罗</h3>
+                    <p class="timeline-desc">
+                        唐三孙子蓝轩宇的故事。在神界与大陆的交织中，
+                        蓝轩宇继承了唐家血脉，开启了新的传奇篇章。
+                        这是斗罗大陆系列的终极之作。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">斗罗大陆</div>
+                <p class="footer-desc">
+                    本站为唐家三少《斗罗大陆》系列粉丝资料站，收集整理小说中的世界观、人物、武魂、技能等资料，
+                    仅供学习交流使用，版权归唐家三少所有。
+                </p>
+                <div class="footer-links">
+                    <a href="#home">首页</a>
+                    <a href="#characters">人物</a>
+                    <a href="#wuhun">武魂</a>
+                    <a href="#world">世界观</a>
+                    <a href="#skills">技能</a>
+                    <a href="#timeline">作品</a>
+                </div>
+                <p class="footer-copyright">
+                    © 2026 斗罗大陆资料站 | 致敬唐家三少
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 加载动画
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+        });
+
+        // 背景粒子
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // 滚动动画
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,15,0.98)';
+            } else {
+                navbar.style.background = 'linear-gradient(180deg, rgba(10,10,15,0.98) 0%, rgba(10,10,15,0.9) 100%)';
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航高亮
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 搜索功能
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                // 这里可以添加搜索逻辑
+                console.log('搜索:', searchTerm);
+            });
+        }
+
+        // 魂环动画
+        document.querySelectorAll('.soul-ring').forEach((ring, index) => {
+            ring.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // 卡片点击效果
+        document.querySelectorAll('.character-card, .wuhun-card, .location-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
